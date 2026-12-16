@@ -24,12 +24,16 @@
 5. **التنفيذ:** الفني يبدأ العمل ويغلق البلاغ بتقرير. ويقدر **يعلّق** البلاغ (بانتظار قطع غيار أو جهة متخصصة) فيتوقف العداد، أو **يعتذر** بسبب مكتوب فينتقل البلاغ تلقائيًا.
 6. **السجل:** كل فحص وبلاغ ينحفظ في سجل الآلة.
 
-## طلبات الخدمة (أي موظف يقدر يبلّغ)
+## بلاغات الموظفين (خارج الجدولة)
 
-- **مقدم الطلب** (ممرضة، موظف استقبال، أي موظف) يرفع طلب: نوع المشكلة، الوصف، الموقع، صورة اختيارية، ومسح باركود الجهاز لو المشكلة في جهاز. بياناته (الاسم، الوظيفة، القسم، الرقم الوظيفي، التحويلة) تظهر لكل من يتعامل مع الطلب.
-- الطلب يروح لـ**فني فحص** متاح يتحقق منه في الموقع، وبعدها يا يأكد العطل ويحوله لأمر عمل (عاجل أو مجدول)، يا يغلقه بسبب (لا يوجد عطل / طلب مكرر / استخدام خاطئ). ومقدم الطلب يتابع الحالة لحظة بلحظة.
-- **الحالات الطارئة** (تسريب مياه، انقطاع كهرباء، شخص عالق في مصعد، دخان) تتخطى التحقق وتروح مباشرة لفنيي الصيانة كبلاغ عاجل.
-- **طلب فحص استثنائي:** الأدمن يطلب فحص جهاز معين (مثلًا بعد انقطاع كهرباء)، عاجل أو عادي، والنظام يوزعه على فنيي الفحص.
+- **مقدم الطلب** (أي موظف) يبلّغ عن مشكلة في المعدات اللي يغطيها الفريق: التكييف، المياه، الكهرباء الاحتياطية. يختار العَرَض بلغته (المكان ما يبرد، ضعف ضغط المياه...) بدون ما يعرف رقم الجهاز.
+- **النظام يحدد الجهاز تلقائيًا** من المبنى، لأن كل جهاز مسجل عليه المباني اللي يخدمها. وإذا الجهاز قدام الموظف يقدر يمسح باركوده.
+- بيانات المبلّغ (الاسم، الوظيفة، القسم، الرقم الوظيفي، التحويلة) تظهر لكل من يتعامل مع البلاغ.
+- البلاغ يروح لـ**فني فحص** يتحقق من الجهاز في الموقع: يا يأكد العطل ويحوله لأمر عمل (عاجل أو مجدول)، يا يغلقه بسبب (لا يوجد عطل / بلاغ مكرر / استخدام خاطئ). والمبلّغ يتابع الحالة لحظة بلحظة.
+- **الطارئ** (انقطاع الكهرباء والمولد ما اشتغل، انقطاع المياه بالكامل، توقف التكييف في منطقة حرجة) يتخطى التحقق ويروح مباشرة لفنيي الصيانة.
+- **طلب فحص استثنائي:** الأدمن يطلب فحص جهاز معين (مثلًا بعد انقطاع كهرباء)، والنظام يوزعه على فنيي الفحص.
+
+> النموذج الحالي يغطي المعدات الحرجة (مولدات، تكييف، مضخات)، والمنظومة مصممة بحيث تتوسع لكل أعمال الصيانة في المنشأة بإضافة تخصصات وفنيين لكل تخصص، بنفس منطق التوزيع والمتابعة.
 
 ## الأدوار
 
@@ -83,6 +87,6 @@
 
 ## English summary
 
-A mobile-first, Arabic proof-of-concept that replaces paper-based preventive inspections. Inspectors scan a machine's QR code to pull its nameplate data and complete a standards-based checklist (NFPA 110 for generators, manufacturer guidance for AC units and booster pumps). Faults are dispatched automatically: **urgent** issues are broadcast to all present, available technicians and the first to accept owns the job, with auto-assignment after a 5-minute timeout. **Scheduled** issues go straight to the least-loaded technician with an SLA due date. Any employee can raise a **service request** (Maximo-style) with their identity attached; an inspector verifies it on site and either converts it to a work order or closes it with a reason, while emergencies (leaks, power loss, entrapment, smoke) bypass verification and go straight to maintenance. Admins can request ad-hoc inspections of a specific asset. Inspectors earn points for on-time and early inspections, quick acceptance, and faults later confirmed as real by maintenance. Technicians can put a job on hold (parts or specialist vendor) to pause the clock, or decline with a written reason. The admin role is monitor-only: attendance (simulated biometric feed), asset status, overdue and on-hold work orders, and team KPIs (acceptance speed, MTTR, on-time rate).
+A mobile-first, Arabic proof-of-concept that replaces paper-based preventive inspections. Inspectors scan a machine's QR code to pull its nameplate data and complete a standards-based checklist (NFPA 110 for generators, manufacturer guidance for AC units and booster pumps). Faults are dispatched automatically: **urgent** issues are broadcast to all present, available technicians and the first to accept owns the job, with auto-assignment after a 5-minute timeout. **Scheduled** issues go straight to the least-loaded technician with an SLA due date. Any employee can report a problem with covered equipment (AC, water, standby power) by picking a plain-language symptom; the system resolves the serving asset from the building, and the reporter's identity is attached. An inspector verifies it on site and either converts it to a work order or closes it with a reason, while emergencies (power loss with generator failure, total water loss, AC failure in a critical area) go straight to maintenance. The scope is deliberately equipment-only and designed to extend to all facility trades. Admins can request ad-hoc inspections of a specific asset. Inspectors earn points for on-time and early inspections, quick acceptance, and faults later confirmed as real by maintenance. Technicians can put a job on hold (parts or specialist vendor) to pause the clock, or decline with a written reason. The admin role is monitor-only: attendance (simulated biometric feed), asset status, overdue and on-hold work orders, and team KPIs (acceptance speed, MTTR, on-time rate).
 
 Demo data represents a fictional hospital. Demo accounts use PIN `1234`. Serial numbers are fictional.
