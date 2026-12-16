@@ -643,14 +643,14 @@ function rqHome(u){const l=S.reqs.filter(r=>r.by===u.id).sort(byNew);
   return `<div class="wash"></div><div class="pg">${head(u)}
   <div class="card mb"><div class="row"><span class="av">${esc(u.name.trim()[0])}</span><span class="grow"><span class="b" style="display:block">${esc(u.name)}</span><span class="xs">${esc(u.job||'')} · ${esc(u.dept||'')}</span></span></div>
    <dl class="kv"><dt>المبنى</dt><dd>${esc(u.bldg||'—')}</dd><dt>الرقم الوظيفي</dt><dd class="pt">${esc(u.emp||'—')}</dd><dt>التحويلة</dt><dd class="pt">${esc(u.ext||'—')}</dd></dl></div>
-  <button class="btn blue w mb" data-act="newReq" style="min-height:56px;font-size:16px">${ic('plus')}بلاغ عن تكييف أو مياه أو كهرباء</button>
+  <button class="btn blue w mb" data-act="newReq" style="min-height:56px;font-size:16px">${ic('plus')}رفع بلاغ</button>
   <div class="sec"><h2>طلباتي</h2><span class="xs">${l.length}</span></div>
   ${l.length?`<div class="card">${l.map(reqRow).join('')}</div>`:'<div class="card empty">ما رفعت أي طلب بعد</div>'}
   <p class="xs" style="margin:14px 4px">بلاغك يوصل لفني فحص يتحقق من الجهاز في الموقع، والحالات الطارئة تروح للصيانة مباشرة. وفي حال الحريق أو الخطر على الأرواح، اتبع إجراءات الطوارئ في المنشأة.</p></div>`}
 function newReqSheet(){const u=me();S.nr={cat:'',ph:[],asset:'',pick:'',b:u.bldg||BLDGS()[0]};
   S.scanCb=raw=>{const a=findAsset(raw);if(!a)return scanMsg('هذا الجهاز غير مسجل في النظام',1);S.nr.pick=a.id;S.nr.b=serves(a)[0];$('#nrB').value=S.nr.b;nrRes();scanMsg('تم ربط الطلب بـ '+a.name)};
   const chips=(L,em)=>Object.keys(SYS).map(t=>{const x=L.filter(c=>c[1]===t);return x.length?x.map(([k,,l])=>`<button class="chip" data-act="nrCat" data-id="${k}" ${em?'style="color:var(--bad)"':''}>${l}</button>`).join(''):''}).join('');
-  openSheet(`<h3>بلاغ عن معدة</h3><p class="sm">باسم ${esc(u.name)} — ${esc(u.dept||'')}. البلاغات تخص التكييف والمياه والكهرباء الاحتياطية، وبيوصلك تحديث بكل مرحلة.</p>
+  openSheet(`<h3>بلاغ جديد</h3><p class="sm">باسم ${esc(u.name)} — ${esc(u.dept||'')}. البلاغات تخص التكييف والمياه والكهرباء الاحتياطية، وبيوصلك تحديث بكل مرحلة.</p>
   <label class="f"><span>المبنى</span><select class="in" id="nrB">${BLDGS().map(b=>`<option ${b===S.nr.b?'selected':''}>${esc(b)}</option>`).join('')}</select></label>
   <div class="f"><span>وش المشكلة؟</span><div class="chips" id="nrC">${chips(SYM)}</div></div>
   <div class="f"><span>طارئ (يروح للصيانة مباشرة)</span><div class="chips" id="nrE">${chips(ESYM,1)}</div></div>
@@ -909,7 +909,7 @@ function render(){
   if(!u){m.innerHTML=loginView();$('#nav').innerHTML='';return}
   const V=VIEWS[u.role]||{};if(!V[S.view])S.view='home';
   m.innerHTML=V[S.view](u);
-  const fab=u.role==='inspector'?`<button class="fab" data-act="scan" aria-label="مسح باركود">${ic('scan',26)}</button>`:u.role==='admin'?`<button class="fab" data-act="quick" aria-label="إجراء جديد">${ic('plus',26)}</button>`:u.role==='requester'?`<button class="fab" data-act="newReq" aria-label="طلب جديد">${ic('plus',26)}</button>`:'';
+  const fab=u.role==='inspector'?`<button class="fab" data-act="scan" aria-label="مسح باركود">${ic('scan',26)}</button>`:u.role==='admin'?`<button class="fab" data-act="quick" aria-label="إجراء جديد">${ic('plus',26)}</button>`:u.role==='requester'?`<button class="fab" data-act="newReq" aria-label="بلاغ جديد">${ic('plus',26)}</button>`:'';
   const nb=u.role==='maint'?S.wos.filter(w=>w.status==='broadcast'&&(w.cands||[]).includes(u.id)).length:u.role==='inspector'?S.reqs.filter(r=>r.status==='broadcast'&&(r.cands||[]).includes(u.id)).length:0;
   $('#nav').innerHTML=`<nav class="nav"><div class="navp">${NAVS[u.role].map(([k,i,l])=>`<button class="${S.view===k||(k==='home'&&S.view==='tasks')?'on':''}" data-go="${k}" aria-label="${l}">${ic(i,22)}${k==='home'&&nb?`<span class="badge">${nb}</span>`:''}</button>`).join('')}</div>${fab}</nav>`;
   tick();
