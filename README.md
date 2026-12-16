@@ -24,13 +24,21 @@
 5. **التنفيذ:** الفني يبدأ العمل ويغلق البلاغ بتقرير. ويقدر **يعلّق** البلاغ (بانتظار قطع غيار أو جهة متخصصة) فيتوقف العداد، أو **يعتذر** بسبب مكتوب فينتقل البلاغ تلقائيًا.
 6. **السجل:** كل فحص وبلاغ ينحفظ في سجل الآلة.
 
+## طلبات الخدمة (أي موظف يقدر يبلّغ)
+
+- **مقدم الطلب** (ممرضة، موظف استقبال، أي موظف) يرفع طلب: نوع المشكلة، الوصف، الموقع، صورة اختيارية، ومسح باركود الجهاز لو المشكلة في جهاز. بياناته (الاسم، الوظيفة، القسم، الرقم الوظيفي، التحويلة) تظهر لكل من يتعامل مع الطلب.
+- الطلب يروح لـ**فني فحص** متاح يتحقق منه في الموقع، وبعدها يا يأكد العطل ويحوله لأمر عمل (عاجل أو مجدول)، يا يغلقه بسبب (لا يوجد عطل / طلب مكرر / استخدام خاطئ). ومقدم الطلب يتابع الحالة لحظة بلحظة.
+- **الحالات الطارئة** (تسريب مياه، انقطاع كهرباء، شخص عالق في مصعد، دخان) تتخطى التحقق وتروح مباشرة لفنيي الصيانة كبلاغ عاجل.
+- **طلب فحص استثنائي:** الأدمن يطلب فحص جهاز معين (مثلًا بعد انقطاع كهرباء)، عاجل أو عادي، والنظام يوزعه على فنيي الفحص.
+
 ## الأدوار
 
 | الدور | المهام |
 |---|---|
-| فني الفحص | مسح الباركود، تعبئة قائمة الفحص، رصد الأعطال |
+| فني الفحص | مسح الباركود، تعبئة قائمة الفحص، رصد الأعطال، التحقق من طلبات الخدمة |
 | فني الصيانة | قبول البلاغات العاجلة، تنفيذ المهام المسندة، التعليق والإغلاق |
-| الأدمن | **مراقبة فقط:** الحضور، حالة الأجهزة، البلاغات المتأخرة والمعلّقة، مؤشرات الأداء |
+| مقدم الطلب | رفع طلب صيانة ومتابعة حالته |
+| الأدمن | طلب فحص استثنائي، و**مراقبة**: الحضور، حالة الأجهزة، البلاغات المتأخرة والمعلّقة، مؤشرات الأداء |
 
 ## الحضور والورديات
 
@@ -38,7 +46,9 @@
 
 ## مؤشرات الأداء
 
-متوسط سرعة قبول البلاغ العاجل، متوسط زمن الإصلاح (MTTR)، نسبة الإنجاز في الموعد، ونقاط لكل فني تحدد "فني الشهر". المكافأة نفسها قرار يرجع للمنشأة.
+متوسط سرعة قبول البلاغ العاجل، متوسط زمن الإصلاح (MTTR)، نسبة الإنجاز في الموعد، ونقاط لكل فني تحدد "فني الشهر" لفريق الصيانة وفريق الفحص.
+
+نقاط فني الفحص: الفحص في موعده +10، الفحص المبكر (قبل الموعد بيومين كحد أقصى، مرة وحدة لكل دورة) +5، قبول طلب عاجل +10 و+5 لو خلال دقيقتين، التحقق من طلب +5، والعطل اللي يأكد فني الصيانة إنه فعلي عند الإغلاق +10، والتأخير −5. والأدمن يشوف نسبة الفحص بالباركود مقابل اليدوي لكل فني. المكافأة نفسها قرار يرجع للمنشأة.
 
 ## الأجهزة في البيانات التجريبية
 
@@ -73,6 +83,6 @@
 
 ## English summary
 
-A mobile-first, Arabic proof-of-concept that replaces paper-based preventive inspections. Inspectors scan a machine's QR code to pull its nameplate data and complete a standards-based checklist (NFPA 110 for generators, manufacturer guidance for AC units and booster pumps). Faults are dispatched automatically: **urgent** issues are broadcast to all present, available technicians and the first to accept owns the job, with auto-assignment after a 5-minute timeout. **Scheduled** issues go straight to the least-loaded technician with an SLA due date. Technicians can put a job on hold (parts or specialist vendor) to pause the clock, or decline with a written reason. The admin role is monitor-only: attendance (simulated biometric feed), asset status, overdue and on-hold work orders, and team KPIs (acceptance speed, MTTR, on-time rate).
+A mobile-first, Arabic proof-of-concept that replaces paper-based preventive inspections. Inspectors scan a machine's QR code to pull its nameplate data and complete a standards-based checklist (NFPA 110 for generators, manufacturer guidance for AC units and booster pumps). Faults are dispatched automatically: **urgent** issues are broadcast to all present, available technicians and the first to accept owns the job, with auto-assignment after a 5-minute timeout. **Scheduled** issues go straight to the least-loaded technician with an SLA due date. Any employee can raise a **service request** (Maximo-style) with their identity attached; an inspector verifies it on site and either converts it to a work order or closes it with a reason, while emergencies (leaks, power loss, entrapment, smoke) bypass verification and go straight to maintenance. Admins can request ad-hoc inspections of a specific asset. Inspectors earn points for on-time and early inspections, quick acceptance, and faults later confirmed as real by maintenance. Technicians can put a job on hold (parts or specialist vendor) to pause the clock, or decline with a written reason. The admin role is monitor-only: attendance (simulated biometric feed), asset status, overdue and on-hold work orders, and team KPIs (acceptance speed, MTTR, on-time rate).
 
 Demo data represents a fictional hospital. Demo accounts use PIN `1234`. Serial numbers are fictional.
